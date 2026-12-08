@@ -126,8 +126,12 @@ const INTERVALO_REFRESCO_MS = 10_000;
     .page-meta { margin: 8px 0 0; }
     .cursor { animation: blink 1s steps(2, jump-none) infinite; background: var(--ambar); display: inline-block; height: 18px; margin-left: 8px; vertical-align: -1px; width: 8px; }
     .toolbar { align-items: center; display: flex; gap: 16px; margin-bottom: 16px; }
-    .toggle { align-items: center; color: var(--text-dim); display: flex; font: var(--t-sm) var(--mono); gap: 6px; }
-    .table-shell { border: 1px solid var(--border); overflow-x: auto; }
+    .toggle { align-items: center; background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); color: var(--text-dim); cursor: pointer; flex: none; flex-direction: row; font: var(--t-xs) var(--mono); gap: 10px; letter-spacing: 0.08em; min-height: 34px; padding: 7px 12px; text-transform: uppercase; }
+    .toggle:has(:checked) { border-color: var(--ambar); color: var(--ambar); }
+    .toggle input { appearance: none; background: radial-gradient(circle closest-side, currentColor 75%, #0000 80%) 0 / 12px 100% no-repeat; border-radius: 7px; color: var(--text-dim); height: 14px; margin: 0; min-height: 0; padding: 0; width: 28px; }
+    .toggle input:checked { background-position: 100%; color: var(--ambar); }
+    @media (prefers-reduced-motion: no-preference) { .toggle, .toggle input { transition: 0.3s; } }
+    .table-shell { background: var(--surface); border: 1px solid var(--border); overflow-x: auto; }
     table { border-collapse: collapse; min-width: 760px; width: 100%; }
     th, td { border-bottom: 1px solid var(--border); padding: 8px 12px; text-align: left; }
     th { border-bottom-color: var(--border-fuerte); color: var(--text-dim); font: var(--t-xs) var(--mono); letter-spacing: 0.08em; text-transform: uppercase; }
@@ -143,7 +147,7 @@ const INTERVALO_REFRESCO_MS = 10_000;
     .tag--estado_cambiado { border-color: var(--cyan); color: var(--cyan); }
     .error { background: var(--surface); border-left: 2px solid var(--rojo); color: var(--text); font: var(--t-sm) var(--mono); margin: 0 0 16px; padding: 10px 12px; }
     .loading { color: var(--cyan); font: var(--t-sm) var(--mono); }
-    .form { align-items: end; display: flex; gap: 8px; margin-top: 0; }
+    .form { align-items: end; background: var(--surface); display: flex; gap: 8px; margin-top: 0; padding: 12px; }
     label { color: var(--text-dim); display: flex; flex: 1; flex-direction: column; font: var(--t-xs) var(--mono); gap: 6px; }
     input { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); color: var(--text); font: var(--t-sm) var(--mono); min-height: 34px; padding: 7px 8px; }
     input:focus { border-color: var(--ambar); outline: 1px solid var(--ambar); }
