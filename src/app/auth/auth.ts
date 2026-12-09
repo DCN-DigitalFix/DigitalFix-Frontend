@@ -49,6 +49,12 @@ export class Auth {
     return (claims?.['roles'] as string[]) ?? [];
   });
 
+  /** Payload del access token, solo para mostrarlo en la UI: aqui no se valida la firma. */
+  readonly accessTokenClaims = computed(() => {
+    const token = this.accessToken();
+    return token ? decodeJwtPayload(token) : null;
+  });
+
   /** Scopes concedidos (claim "scp"), util para diagnosticar 403 del Gateway. */
   readonly scopes = computed<string[]>(() => {
     const token = this.accessToken();
@@ -139,5 +145,27 @@ export class Auth {
   logout(): void {
     this.accessToken.set(null);
     this.msal.logoutRedirect();
+  }
+
+  /**
+   * Obliga a autenticarse de nuevo en una ventana de Microsoft (prompt=login) y devuelve el
+   * access token recien emitido, sin guardarlo. Debe llamarse desde un clic: si hay un await
+   * antes de abrir la ventana, el navegador la bloquea.
+   */
+  async reautenticarYObtenerToken(): Promise<string> {
+    const account = this.account();
+    if (!account) throw new Error('No hay sesion activa');
+
+    const result = await firstValueFrom(
+      this.msal.acquireTokenPopup({
+        scopes: [...environment.azure.apiScopes],
+        account,
+        prompt: 'login',
+      })
+    );
+    if (result.account.homeAccountId !== account.homeAccountId) {
+      throw new Error('La autenticacion fue con otra cuenta');
+    }
+    return result.accessToken;
   }
 }

@@ -91,10 +91,10 @@ import { WorkOrderService } from '../workorders/workorder.service';
     h2 { color: var(--text); font: var(--t-xl) var(--mono); letter-spacing: 0.08em; margin: 0; text-transform: uppercase; }
     .cursor { animation: blink 1s steps(2, jump-none) infinite; background: var(--ambar); display: inline-block; height: 18px; margin-left: 8px; vertical-align: -1px; width: 8px; }
     .kpis { display: grid; gap: 12px; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); margin-bottom: 8px; }
-    .kpi { border: 1px solid var(--border); padding: 16px; text-align: center; }
+    .kpi { background: var(--surface); border: 1px solid var(--border); padding: 16px; text-align: center; }
     .kpi-valor { color: var(--ambar); font: 28px var(--mono); margin: 0; }
     .kpi-etiqueta { color: var(--text-dim); font: var(--t-xs) var(--mono); letter-spacing: 0.06em; margin: 6px 0 0; text-transform: uppercase; }
-    .table-shell { border: 1px solid var(--border); overflow-x: auto; }
+    .table-shell { background: var(--surface); border: 1px solid var(--border); overflow-x: auto; }
     table { border-collapse: collapse; min-width: 420px; width: 100%; }
     th, td { border-bottom: 1px solid var(--border); padding: 8px 12px; text-align: left; }
     th { border-bottom-color: var(--border-fuerte); color: var(--text-dim); font: var(--t-xs) var(--mono); letter-spacing: 0.08em; text-transform: uppercase; }

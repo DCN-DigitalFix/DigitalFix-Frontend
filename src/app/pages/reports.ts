@@ -103,10 +103,10 @@ import { ReportService } from '../report/report.service';
     .page-meta { margin: 8px 0 0; }
     .cursor { animation: blink 1s steps(2, jump-none) infinite; background: var(--ambar); display: inline-block; height: 18px; margin-left: 8px; vertical-align: -1px; width: 8px; }
     .kpis { display: grid; gap: 12px; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); margin-bottom: 8px; }
-    .kpi { border: 1px solid var(--border); padding: 16px; text-align: center; }
+    .kpi { background: var(--surface); border: 1px solid var(--border); padding: 16px; text-align: center; }
     .kpi-valor { color: var(--ambar); font: 28px var(--mono); margin: 0; }
     .kpi-etiqueta { color: var(--text-dim); font: var(--t-xs) var(--mono); letter-spacing: 0.06em; margin: 6px 0 0; text-transform: uppercase; }
-    .table-shell { border: 1px solid var(--border); overflow-x: auto; }
+    .table-shell { background: var(--surface); border: 1px solid var(--border); overflow-x: auto; }
     table { border-collapse: collapse; min-width: 320px; width: 100%; }
     th, td { border-bottom: 1px solid var(--border); padding: 8px 12px; text-align: left; }
     th { border-bottom-color: var(--border-fuerte); color: var(--text-dim); font: var(--t-xs) var(--mono); letter-spacing: 0.08em; text-transform: uppercase; }
@@ -119,7 +119,7 @@ import { ReportService } from '../report/report.service';
     .status--anulada { border-color: var(--rojo); color: var(--rojo); }
     .error { background: var(--surface); border-left: 2px solid var(--rojo); color: var(--text); font: var(--t-sm) var(--mono); margin: 0 0 16px; padding: 10px 12px; }
     .loading { color: var(--cyan); font: var(--t-sm) var(--mono); }
-    .form { align-items: end; display: flex; gap: 8px; }
+    .form { align-items: end; background: var(--surface); display: flex; gap: 8px; padding: 12px; }
     label { color: var(--text-dim); display: flex; flex: 1; flex-direction: column; font: var(--t-xs) var(--mono); gap: 6px; max-width: 220px; }
     input { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); color: var(--text); font: var(--t-sm) var(--mono); min-height: 34px; padding: 7px 8px; }
     input:focus { border-color: var(--ambar); outline: 1px solid var(--ambar); }
@@ -127,7 +127,7 @@ import { ReportService } from '../report/report.service';
     .button--primary { border-color: var(--ambar); color: var(--ambar); }
     .button--primary:hover:not(:disabled) { background: var(--ambar); color: var(--bg); }
     .button:disabled { cursor: not-allowed; opacity: 0.5; }
-    .certificado { border: 1px solid var(--border); margin-top: 16px; padding: 16px; }
+    .certificado { background: var(--surface); border: 1px solid var(--border); margin-top: 16px; padding: 16px; }
     .certificado p { font: var(--t-sm) var(--mono); margin: 4px 0; }
     .etiqueta { color: var(--text-dim); display: inline-block; min-width: 100px; }
     @keyframes blink { 50% { opacity: 0; } }

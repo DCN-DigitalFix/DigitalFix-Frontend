@@ -148,7 +148,7 @@ type Pestana = 'topicos' | 'grupos' | 'cluster';
     .tabs { display: flex; gap: 4px; margin-bottom: 16px; }
     .tab { background: transparent; border: 1px solid var(--border); border-radius: var(--radius); color: var(--text-dim); cursor: pointer; font: var(--t-xs) var(--mono); letter-spacing: 0.08em; padding: 8px 16px; text-transform: uppercase; }
     .tab--activa { border-color: var(--ambar); color: var(--ambar); }
-    .table-shell { border: 1px solid var(--border); margin-bottom: 16px; overflow-x: auto; }
+    .table-shell { background: var(--surface); border: 1px solid var(--border); margin-bottom: 16px; overflow-x: auto; }
     table { border-collapse: collapse; min-width: 560px; width: 100%; }
     th, td { border-bottom: 1px solid var(--border); padding: 8px 12px; text-align: left; }
     th { border-bottom-color: var(--border-fuerte); color: var(--text-dim); font: var(--t-xs) var(--mono); letter-spacing: 0.08em; text-transform: uppercase; }
@@ -158,11 +158,11 @@ type Pestana = 'topicos' | 'grupos' | 'cluster';
     .lag-alto { color: var(--rojo); }
     .acciones { align-items: center; display: flex; gap: 6px; }
     .acciones input { width: 90px; }
-    .dato { font: var(--t-sm) var(--mono); margin: 4px 0; }
+    .dato { background: var(--surface); font: var(--t-sm) var(--mono); margin: 4px 0; padding: 8px 12px; }
     .etiqueta { color: var(--text-dim); display: inline-block; min-width: 110px; }
     .error { background: var(--surface); border-left: 2px solid var(--rojo); color: var(--text); font: var(--t-sm) var(--mono); margin: 0 0 16px; padding: 10px 12px; }
     .loading { color: var(--cyan); font: var(--t-sm) var(--mono); }
-    .form { align-items: end; display: flex; flex-wrap: wrap; gap: 8px; }
+    .form { align-items: end; background: var(--surface); display: flex; flex-wrap: wrap; gap: 8px; padding: 12px; }
     label { color: var(--text-dim); display: flex; flex: 1; flex-direction: column; font: var(--t-xs) var(--mono); gap: 6px; min-width: 120px; }
     input { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); color: var(--text); font: var(--t-sm) var(--mono); min-height: 34px; padding: 7px 8px; }
     input:focus { border-color: var(--ambar); outline: 1px solid var(--ambar); }
