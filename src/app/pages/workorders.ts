@@ -92,6 +92,10 @@ const TRANSICIONES: Record<EstadoOT, EstadoOT[]> = {
                            ASIGNADA, que es cuando se descuenta stock. -->
                       @if (ot.estado === 'INGRESADA') {
                         <label>
+                          Técnico / cuadrilla
+                          <input [(ngModel)]="tecnico[ot.id]" placeholder="Nombre" maxlength="120" />
+                        </label>
+                        <label>
                           Código de repuesto
                           <input
                             [(ngModel)]="codigoRepuesto[ot.id]"
@@ -137,7 +141,7 @@ const TRANSICIONES: Record<EstadoOT, EstadoOT[]> = {
                         ></button>
                       }
                       @if (ot.estado === 'INGRESADA') {
-                        <p class="ayuda">Si asignas con repuesto, el stock se descuenta al confirmar el estado ASIGNADA.</p>
+                        <p class="ayuda">Al asignar se requiere técnico. Si indicas repuesto, el stock se descuenta al confirmar ASIGNADA.</p>
                       }
                     </div>
                   </div>
@@ -249,6 +253,7 @@ export class WorkOrders {
 
   // Indexados por id de orden: cada fila lleva lo suyo. Con un solo par de
   // campos, todas las filas mostrarian el mismo valor.
+  tecnico: Record<string, string> = {};
   codigoRepuesto: Record<string, string> = {};
   cantidadRepuesto: Record<string, number | null> = {};
 
@@ -296,6 +301,17 @@ export class WorkOrders {
   async cambiarEstado(ot: WorkOrder, estado: EstadoOT): Promise<void> {
     if (estado === ot.estado) return;
 
+    const tecnicoAsignado =
+      estado === 'ASIGNADA'
+        ? this.tecnico[ot.id]?.trim() || ot.tecnicoAsignado
+        : ot.tecnicoAsignado;
+
+    // El backend valida lo mismo: esto solo evita una petición que rechazaría.
+    if (estado === 'ASIGNADA' && !tecnicoAsignado?.trim()) {
+      this.error.set('Indica el técnico o cuadrilla antes de asignar');
+      return;
+    }
+
     this.error.set(null);
     try {
       // El repuesto solo viaja al asignar. El '|| null' convierte la cadena
@@ -303,7 +319,7 @@ export class WorkOrders {
       // que es un caso legitimo (una visita de diagnostico, por ejemplo).
       await this.service.cambiarEstado(ot.id, {
         estado,
-        tecnicoAsignado: ot.tecnicoAsignado,
+        tecnicoAsignado,
         codigoRepuesto: estado === 'ASIGNADA' ? (this.codigoRepuesto[ot.id] || null) : null,
         cantidadRepuesto: estado === 'ASIGNADA' ? (this.cantidadRepuesto[ot.id] ?? null) : null,
       });
